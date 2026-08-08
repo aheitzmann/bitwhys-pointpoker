@@ -1,0 +1,175 @@
+import { WebSocket } from 'ws';
+import { randomUUID } from 'crypto';
+import { SessionState, ClientMessage, ServerMessage, User, SessionId, UserId } from './types';
+
+// In-memory state
+// SessionId -> SessionState
+const sessions = new Map<SessionId, SessionState>();
+// Connection tracking: Socket -> { sessionId, userId }
+const connections = new Map<WebSocket, { sessionId: SessionId; userId: UserId }>();
+// Room tracking: SessionId -> Set<WebSocket>
+const rooms = new Map<SessionId, Set<WebSocket>>();
+
+export class SessionManager {
+  static handleConnection(ws: WebSocket) {
+    ws.on('message', (message: string) => {
+      try {
+        const parsed: ClientMessage = JSON.parse(message);
+        SessionManager.handleClientMessage(ws, parsed);
+      } catch (e) {
+        console.error('Failed to parse message', e);
+      }
+    });
+
+    ws.on('close', () => {
+      SessionManager.handleDisconnect(ws);
+    });
+  }
+
+  private static handleClientMessage(ws: WebSocket, message: ClientMessage) {
+    switch (message.type) {
+      case 'ping':
+        ws.send(JSON.stringify({ type: 'pong' }));
+        break;
+      case 'join_session':
+        SessionManager.joinSession(ws, message.payload);
+        break;
+      case 'propose_issue':
+        SessionManager.proposeIssue(ws, message.payload);
+        break;
+      case 'submit_vote':
+        SessionManager.submitVote(ws, message.payload);
+        break;
+      case 'reveal_votes':
+        SessionManager.revealVotes(ws);
+        break;
+      default:
+        console.warn('Unknown message type', message.type);
+    }
+  }
+
+  private static joinSession(ws: WebSocket, payload: { sessionId: string; name: string }) {
+    const { sessionId, name } = payload;
+    const userId = randomUUID();
+
+    // Init session if not exists
+    if (!sessions.has(sessionId)) {
+      sessions.set(sessionId, {
+        id: sessionId,
+        users: [],
+        currentIssue: null,
+        votes: {},
+        isRevealed: false,
+      });
+    }
+
+    const session = sessions.get(sessionId)!;
+    const user: User = { id: userId, name };
+    session.users.push(user);
+
+    // Save connection
+    connections.set(ws, { sessionId, userId });
+    
+    if (!rooms.has(sessionId)) {
+      rooms.set(sessionId, new Set());
+    }
+    rooms.get(sessionId)!.add(ws);
+
+    SessionManager.broadcastSessionState(sessionId);
+  }
+
+  private static proposeIssue(ws: WebSocket, payload: { issue: string }) {
+    const conn = connections.get(ws);
+    if (!conn) return;
+
+    const session = sessions.get(conn.sessionId);
+    if (!session) return;
+
+    session.currentIssue = payload.issue;
+    session.votes = {}; // reset votes
+    session.isRevealed = false; // hide votes
+
+    SessionManager.broadcastSessionState(conn.sessionId);
+  }
+
+  private static submitVote(ws: WebSocket, payload: { vote: string }) {
+    const conn = connections.get(ws);
+    if (!conn) return;
+
+    const session = sessions.get(conn.sessionId);
+    if (!session || session.isRevealed) return; // cannot vote if revealed or no session
+
+    session.votes[conn.userId] = payload.vote;
+
+    SessionManager.broadcastSessionState(conn.sessionId);
+  }
+
+  private static revealVotes(ws: WebSocket) {
+    const conn = connections.get(ws);
+    if (!conn) return;
+
+    const session = sessions.get(conn.sessionId);
+    if (!session) return;
+
+    session.isRevealed = true;
+
+    SessionManager.broadcastSessionState(conn.sessionId);
+  }
+
+  private static handleDisconnect(ws: WebSocket) {
+    const conn = connections.get(ws);
+    if (!conn) return;
+
+    const { sessionId, userId } = conn;
+    const session = sessions.get(sessionId);
+    
+    if (session) {
+      session.users = session.users.filter(u => u.id !== userId);
+      delete session.votes[userId];
+
+      if (session.users.length === 0) {
+        sessions.delete(sessionId);
+        rooms.delete(sessionId);
+      } else {
+        SessionManager.broadcastSessionState(sessionId);
+      }
+    }
+
+    const room = rooms.get(sessionId);
+    if (room) {
+      room.delete(ws);
+    }
+    connections.delete(ws);
+  }
+
+  private static broadcastSessionState(sessionId: string) {
+    const session = sessions.get(sessionId);
+    const room = rooms.get(sessionId);
+    if (!session || !room) return;
+
+    // We must scrub votes if they are not revealed
+    // We send a boolean or a placeholder string so clients know a vote was cast
+    const scrubbedVotes: Record<string, string> = {};
+    for (const [uid, vote] of Object.entries(session.votes)) {
+      scrubbedVotes[uid] = session.isRevealed ? vote : 'voted';
+    }
+
+    const stateToSend = {
+      ...session,
+      votes: scrubbedVotes
+    };
+
+    const message: ServerMessage = {
+      type: 'state_update',
+      payload: stateToSend
+    };
+
+    const strMessage = JSON.stringify(message);
+
+    for (const client of room) {
+      if (client.readyState === WebSocket.OPEN) {
+        client.send(strMessage);
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-tertiary: #764c00;
+    --color-on-surface-variant: #434656;
+    --color-surface-tint: #124af0;
+    --color-surface-container: #e7eefe;
+    --color-outline-variant: #c4c5d9;
+    --color-primary-fixed: #dde1ff;
+    --color-secondary-fixed: #71fcb6;
+    --color-secondary-container: #71fcb6;
+    --color-inverse-on-surface: #ebf1ff;
+    --color-on-secondary: #ffffff;
+    --color-error: #ba1a1a;
+    --color-on-secondary-fixed-variant: #005233;
+    --color-surface-container-highest: #dce2f3;
+    --color-on-primary-fixed-variant: #0035be;
+    --color-on-primary: #ffffff;
+    --color-outline: #747688;
+    --color-tertiary-fixed-dim: #ffb955;
+    --color-surface-container-low: #f0f3ff;
+    --color-error-container: #ffdad6;
+    --color-inverse-surface: #2a313d;
+    --color-on-secondary-container: #007349;
+    --color-on-background: #151c27;
+    --color-on-tertiary: #ffffff;
+    --color-tertiary-fixed: #ffddb4;
+    --color-inverse-primary: #b8c3ff;
+    --color-on-primary-fixed: #001356;
+    --color-surface-variant: #dce2f3;
+    --color-on-error-container: #93000a;
+    --color-on-tertiary-container: #ffeedc;
+    --color-background: #f9f9ff;
+    --color-primary-fixed-dim: #b8c3ff;
+    --color-surface-dim: #d3daea;
+    --color-secondary: #006c45;
+    --color-tertiary-container: #976200;
+    --color-on-secondary-fixed: #002112;
+    --color-primary-container: #2e5bff;
+    --color-surface-container-lowest: #ffffff;
+    --color-primary: #0040e0;
+    --color-on-surface: #151c27;
+    --color-surface-bright: #f9f9ff;
+    --color-on-tertiary-fixed-variant: #633f00;
+    --color-surface-container-high: #e2e8f8;
+    --color-on-error: #ffffff;
+    --color-surface: #f9f9ff;
+    --color-secondary-fixed-dim: #51df9c;
+    --color-on-primary-container: #efefff;
+    --color-on-tertiary-fixed: #291800;
+  }
+
+  /* Extrapolated Themes */
+
+  body.theme-cards {
+    --color-background: #f0f3ff;
+    --color-surface: #ffffff;
+    --color-surface-bright: #f0f3ff;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #f8fafe;
+    --color-surface-container: #eef2ff;
+    --color-surface-container-high: #e0e7ff;
+    --color-surface-container-highest: #c7d2fe;
+    /* keep primary accents identical, it's just softer backgrounds */
+  }
+
+  body.theme-retro {
+    --color-background: #0f172a;
+    --color-surface: #1e293b;
+    --color-surface-bright: #0f172a;
+    --color-surface-container-lowest: #0f172a;
+    --color-surface-container-low: #151c27; /* the background from preview */
+    --color-surface-container: #1e293b;
+    --color-surface-container-high: #334155;
+    --color-surface-container-highest: #475569;
+    --color-on-background: #e2e8f0;
+    --color-on-surface: #e2e8f0;
+    --color-on-surface-variant: #cbd5e1;
+    --color-primary: #2e5bff;
+    --color-primary-container: rgba(46, 91, 255, 0.3);
+    --color-on-primary-container: #71fcb6;
+    --color-secondary: #71fcb6;
+    --color-secondary-container: #005233;
+    --color-on-secondary-container: #71fcb6;
+    --color-outline: #2e5bff;
+    --color-outline-variant: #2e5bff;
+  }
+
+  body.theme-terminal {
+    --color-background: #000000;
+    --color-surface: #000000;
+    --color-surface-bright: #000000;
+    --color-surface-container-lowest: #000000;
+    --color-surface-container-low: #000000;
+    --color-surface-container: #0a0a0a;
+    --color-surface-container-high: #1a1a1a;
+    --color-surface-container-highest: #262626;
+    --color-on-background: #71fcb6;
+    --color-on-surface: #71fcb6;
+    --color-on-surface-variant: #4ade80;
+    --color-primary: #71fcb6;
+    --color-primary-container: #064e3b;
+    --color-on-primary-container: #71fcb6;
+    --color-secondary: #71fcb6;
+    --color-outline: #71fcb6;
+    --color-outline-variant: #71fcb6;
+  }
+
+  /* If terminal theme is active, override fonts to monospace */
+  body.theme-terminal,
+  body.theme-terminal * {
+    font-family: 'JetBrains Mono', monospace !important;
+  }
+}
+
+@layer utilities {
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+  }
+  
+  .vote-card {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  }
+  
+  .vote-card:hover:not(:disabled) {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  .vote-card.selected {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+    transform: translateY(-12px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Pulse animation for thinking status */
+  .thinking-dot {
+    animation: pulse-dot 1.5s infinite ease-in-out;
+  }
+  .thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+  .thinking-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  /* Add radio styles */
+  .radio-custom:checked + div {
+      border-color: var(--color-primary);
+      background-color: var(--color-surface-container);
+  }
+  
+  .theme-radio:checked + div {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+  }
+  
+  .minimalist-theme-preview {
+      background: #ffffff;
+      border: 1px solid #E5E7EB;
+  }
+  .cards-theme-preview {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f3ff 100%);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f8;
+  }
+  .retro-theme-preview {
+      background: #151c27;
+      border: 1px solid #2e5bff;
+      box-shadow: 0 0 15px rgba(46, 91, 255, 0.3);
+      color: #71fcb6;
+  }
+  .terminal-theme-preview {
+      background: #000000;
+      border: 2px solid #71fcb6;
+      color: #71fcb6;
+      font-family: 'JetBrains Mono', monospace;
+  }
+}

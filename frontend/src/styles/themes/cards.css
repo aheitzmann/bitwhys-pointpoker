@@ -1,0 +1,19 @@
+.theme-cards {
+  --bg-color: #f0fdf4;
+  --text-color: #064e3b;
+  --primary-color: #ef4444;
+  --primary-hover: #dc2626;
+  --card-bg: #ffffff;
+  --card-border: #cbd5e1;
+  --card-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --input-bg: #ffffff;
+  --input-border: #94a3b8;
+  --font-family: 'Georgia', serif;
+  --border-radius: 0.75rem;
+}
+
+.theme-cards .voting-card {
+  border-width: 2px;
+  background-image: radial-gradient(circle at 10px 10px, #f8fafc 2px, transparent 0);
+  background-size: 20px 20px;
+}

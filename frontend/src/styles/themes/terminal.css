@@ -1,0 +1,34 @@
+.theme-terminal {
+  --bg-color: #000000;
+  --text-color: #33ff00;
+  --primary-color: #33ff00;
+  --primary-hover: #1f9900;
+  --card-bg: #000000;
+  --card-border: #33ff00;
+  --card-shadow: none;
+  --input-bg: #000000;
+  --input-border: #33ff00;
+  --font-family: 'Consolas', 'Courier New', monospace;
+  --border-radius: 0;
+}
+
+.theme-terminal button {
+  background: transparent;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+
+.theme-terminal button:hover {
+  background: var(--primary-color);
+  color: #000;
+}
+
+.theme-terminal .voting-card {
+  border-style: dashed;
+}
+
+.theme-terminal .voting-card.selected {
+  background: var(--primary-color);
+  color: #000;
+  border-style: solid;
+}

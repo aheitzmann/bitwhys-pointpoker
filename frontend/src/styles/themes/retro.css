@@ -1,0 +1,39 @@
+.theme-retro {
+  --bg-color: #1a0b2e;
+  --text-color: #f17eb8;
+  --primary-color: #00f0ff;
+  --primary-hover: #00c3cf;
+  --card-bg: #2d1b4e;
+  --card-border: #f17eb8;
+  --card-shadow: 0 0 10px #f17eb8, 0 0 20px #00f0ff;
+  --input-bg: #2d1b4e;
+  --input-border: #00f0ff;
+  --font-family: 'Courier New', Courier, monospace;
+  --border-radius: 0;
+}
+
+.theme-retro button {
+  color: #1a0b2e;
+  box-shadow: 4px 4px 0 #f17eb8;
+  border: 1px solid #00f0ff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.theme-retro button:hover {
+  box-shadow: 2px 2px 0 #f17eb8;
+  transform: translate(2px, 2px);
+}
+
+.theme-retro .voting-card {
+  border: 2px solid var(--card-border);
+  text-shadow: 0 0 5px var(--text-color);
+}
+
+.theme-retro .voting-card.selected {
+  background: var(--primary-color);
+  color: var(--bg-color);
+  box-shadow: 0 0 20px var(--primary-color);
+  border-color: var(--primary-color);
+  text-shadow: none;
+}
