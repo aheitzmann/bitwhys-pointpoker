@@ -79,5 +79,5 @@ class WebSocketClient {
 }
 
 const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-const wsHost = import.meta.env.VITE_WS_URL || `${wsProtocol}//localhost:3001/ws`;
+const wsHost = import.meta.env.VITE_WS_URL || (import.meta.env.PROD ? `${wsProtocol}//${window.location.host}/ws` : `${wsProtocol}//localhost:3001/ws`);
 export const wsClient = new WebSocketClient(wsHost);
