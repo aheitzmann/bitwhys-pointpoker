@@ -1,15 +1,29 @@
 type MessageHandler = (message: any) => void;
 
 class WebSocketClient {
+  public onInactivityTimeout: (() => void) | null = null;
   private ws: WebSocket | null = null;
   private url: string;
   private handlers: Set<MessageHandler> = new Set();
   private isConnecting: boolean = false;
   private reconnectInterval = 1000;
   private messageQueue: any[] = [];
+  private pingInterval: ReturnType<typeof setInterval> | null = null;
+  private inactivityTimer: ReturnType<typeof setTimeout> | null = null;
+  private currentSessionPayload: any = null;
+  private readonly INACTIVITY_LIMIT = 30 * 60 * 1000; // 30 minutes
 
   constructor(url: string) {
     this.url = url;
+  }
+
+  private resetInactivityTimer() {
+    if (this.inactivityTimer) clearTimeout(this.inactivityTimer);
+    this.inactivityTimer = setTimeout(() => {
+      if (this.onInactivityTimeout) {
+        this.onInactivityTimeout();
+      }
+    }, this.INACTIVITY_LIMIT);
   }
 
   public connect() {
@@ -22,6 +36,17 @@ class WebSocketClient {
       this.isConnecting = false;
       console.log('Connected to WebSocket');
       this.reconnectInterval = 1000;
+      this.resetInactivityTimer();
+      
+      this.pingInterval = setInterval(() => {
+        if (this.ws?.readyState === WebSocket.OPEN) {
+          this.ws.send(JSON.stringify({ type: 'ping' }));
+        }
+      }, 30000);
+
+      if (this.currentSessionPayload && !this.messageQueue.some(m => m.type === 'join_session')) {
+        this.ws?.send(JSON.stringify({ type: 'join_session', payload: this.currentSessionPayload }));
+      }
       
       while (this.messageQueue.length > 0) {
         const msg = this.messageQueue.shift();
@@ -32,6 +57,9 @@ class WebSocketClient {
     this.ws.onmessage = (event) => {
       try {
         const message = JSON.parse(event.data);
+        if (message.type === 'pong') return; // Ignore pong responses internally
+        
+        this.resetInactivityTimer();
         this.handlers.forEach(handler => handler(message));
       } catch (e) {
         console.error('Failed to parse websocket message', e);
@@ -41,6 +69,7 @@ class WebSocketClient {
     this.ws.onclose = () => {
       this.isConnecting = false;
       this.ws = null;
+      if (this.pingInterval) clearInterval(this.pingInterval);
       console.log('WebSocket closed. Reconnecting in', this.reconnectInterval, 'ms');
       setTimeout(() => this.connect(), this.reconnectInterval);
       this.reconnectInterval = Math.min(this.reconnectInterval * 2, 5000);
@@ -53,6 +82,14 @@ class WebSocketClient {
   }
 
   public send(message: any) {
+    if (message.type !== 'ping') {
+      this.resetInactivityTimer();
+    }
+
+    if (message.type === 'join_session') {
+      this.currentSessionPayload = message.payload;
+    }
+
     if (this.ws?.readyState === WebSocket.OPEN) {
       this.ws.send(JSON.stringify(message));
     } else {
@@ -70,11 +107,16 @@ class WebSocketClient {
   }
   
   public disconnect() {
+    if (this.pingInterval) clearInterval(this.pingInterval);
+    if (this.inactivityTimer) clearTimeout(this.inactivityTimer);
     if (this.ws) {
       this.ws.onclose = null; // Prevent reconnect
       this.ws.close();
       this.ws = null;
     }
+    this.isConnecting = false;
+    this.messageQueue = [];
+    this.currentSessionPayload = null;
   }
 }
 

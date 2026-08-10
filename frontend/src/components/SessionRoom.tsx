@@ -23,6 +23,11 @@ export default function SessionRoom() {
 
   useEffect(() => {
     if (name && sessionId) {
+      wsClient.onInactivityTimeout = () => {
+        alert('You were disconnected due to inactivity.');
+        navigate('/');
+      };
+
       wsClient.connect();
       wsClient.send({ type: 'join_session', payload: { sessionId, name } });
 
@@ -39,11 +44,12 @@ export default function SessionRoom() {
       });
 
       return () => {
+        wsClient.onInactivityTimeout = null;
         unsubscribe();
         wsClient.disconnect();
       };
     }
-  }, [name, sessionId]);
+  }, [name, sessionId, navigate]);
 
   if (!name) {
     return <NamePrompt onNameSet={setName} />;
