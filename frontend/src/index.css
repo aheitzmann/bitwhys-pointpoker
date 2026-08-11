@@ -68,25 +68,26 @@
   }
 
   body.theme-retro {
-    --color-background: #0f172a;
-    --color-surface: #1e293b;
-    --color-surface-bright: #0f172a;
-    --color-surface-container-lowest: #0f172a;
-    --color-surface-container-low: #151c27; /* the background from preview */
-    --color-surface-container: #1e293b;
-    --color-surface-container-high: #334155;
-    --color-surface-container-highest: #475569;
-    --color-on-background: #e2e8f0;
-    --color-on-surface: #e2e8f0;
-    --color-on-surface-variant: #cbd5e1;
-    --color-primary: #2e5bff;
-    --color-primary-container: rgba(46, 91, 255, 0.3);
-    --color-on-primary-container: #71fcb6;
-    --color-secondary: #71fcb6;
-    --color-secondary-container: #005233;
-    --color-on-secondary-container: #71fcb6;
-    --color-outline: #2e5bff;
-    --color-outline-variant: #2e5bff;
+    --color-background: #000000;
+    --color-surface: #0a0a12;
+    --color-surface-bright: #000000;
+    --color-surface-container-lowest: #000000;
+    --color-surface-container-low: #0a0a12;
+    --color-surface-container: #12121f;
+    --color-surface-container-high: #1f1f35;
+    --color-surface-container-highest: #1f1f35;
+    --color-on-background: #ffffff;
+    --color-on-surface: #ffffff;
+    --color-on-surface-variant: #8e8ead;
+    --color-primary: #00f0ff;
+    --color-primary-container: rgba(0, 240, 255, 0.2);
+    --color-on-primary-container: #00f0ff;
+    --color-on-primary: #000000;
+    --color-secondary: #ff007f;
+    --color-secondary-container: rgba(255, 0, 127, 0.2);
+    --color-on-secondary-container: #ff007f;
+    --color-outline: #1f1f35;
+    --color-outline-variant: #1f1f35;
   }
 
   body.theme-terminal {
@@ -111,12 +112,23 @@
 
   /* If terminal theme is active, override fonts to monospace */
   body.theme-terminal,
-  body.theme-terminal * {
+  body.theme-terminal *:not(.material-symbols-outlined) {
     font-family: 'JetBrains Mono', monospace !important;
+    text-transform: uppercase;
+  }
+
+  body.theme-terminal .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important;
+    text-transform: none !important;
   }
 }
 
 @layer utilities {
+  .result-winner-bg { background-color: var(--color-primary); }
+  .result-loser-bg { background-color: var(--color-secondary); }
+  .result-winner-text { color: var(--color-primary); }
+  .result-loser-text { color: var(--color-secondary); }
+
   .material-symbols-outlined {
     font-family: 'Material Symbols Outlined';
     font-weight: normal;
@@ -173,15 +185,31 @@
       border: 1px solid #E5E7EB;
   }
   .cards-theme-preview {
-      background: linear-gradient(135deg, #ffffff 0%, #f0f3ff 100%);
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-      border: 1px solid #e2e8f8;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+      border: 2px solid #d4af37;
+      color: #d4af37;
+      font-family: 'Playfair Display', 'Georgia', serif;
+      z-index: 0;
+  }
+  .cards-theme-preview::before {
+      content: "";
+      position: absolute;
+      top: -50%; left: -50%; width: 200%; height: 200%;
+      background-color: #062111;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='200'%3E%3Crect width='120' height='200' fill='%23062111'/%3E%3Cpolygon points='60,0 120,50 60,100 0,50' fill='%23072a15'/%3E%3Cpolygon points='60,100 120,150 60,200 0,150' fill='%2308321a'/%3E%3Cline x1='0' y1='0' x2='120' y2='100' stroke='%2309391e' stroke-width='2'/%3E%3Cline x1='0' y1='100' x2='120' y2='200' stroke='%2309391e' stroke-width='2'/%3E%3Cline x1='0' y1='200' x2='120' y2='300' stroke='%2309391e' stroke-width='2'/%3E%3Cline x1='0' y1='-100' x2='120' y2='0' stroke='%2309391e' stroke-width='2'/%3E%3Cline x1='0' y1='100' x2='120' y2='0' stroke='%230b4223' stroke-width='2'/%3E%3Cline x1='0' y1='200' x2='120' y2='100' stroke='%230b4223' stroke-width='2'/%3E%3Cline x1='0' y1='300' x2='120' y2='200' stroke='%230b4223' stroke-width='2'/%3E%3Cline x1='0' y1='0' x2='120' y2='-100' stroke='%230b4223' stroke-width='2'/%3E%3C/svg%3E");
+      background-size: 5px 18.75px;
+      transform: skewX(-28.0725deg);
+      z-index: -1;
   }
   .retro-theme-preview {
-      background: #151c27;
-      border: 1px solid #2e5bff;
-      box-shadow: 0 0 15px rgba(46, 91, 255, 0.3);
-      color: #71fcb6;
+      background: #000000;
+      border: 2px solid #00f0ff;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+      color: #ff007f;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
   }
   .terminal-theme-preview {
       background: #000000;

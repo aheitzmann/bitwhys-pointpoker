@@ -7,11 +7,12 @@ interface ResultsProps {
   numChoices: number;
   currentIssue: string;
   users: any[];
+  currentUserName: string;
   onNewIssue: (issue: string) => void;
   onRevote: () => void;
 }
 
-const Results = ({ votes, scheme, numChoices, currentIssue, users, onNewIssue, onRevote }: ResultsProps) => {
+const Results = ({ votes, scheme, numChoices, currentIssue, users, currentUserName, onNewIssue, onRevote }: ResultsProps) => {
   const [newIssueInput, setNewIssueInput] = useState('');
 
   const voteValues = Object.values(votes);
@@ -102,67 +103,67 @@ const Results = ({ votes, scheme, numChoices, currentIssue, users, onNewIssue, o
       <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-lg md:gap-xl items-start">
 
         {/* Histogram Area */}
-        <div className="md:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col h-full shadow-sm">
-          <h2 className="font-headline-md text-headline-md text-on-surface mb-lg border-b border-outline-variant pb-xs">Vote Distribution</h2>
-          <div className="flex-grow flex items-end justify-center h-[280px] mt-auto gap-xs pb-sm">
-            {sortedChoices.map(choice => {
-              const count = counts[choice] || 0;
-              // Reserve 20% of height for the labels by scaling the bar height
-              const heightPercent = count === 0 ? '5px' : `${(count / maxCount) * 85}%`;
+        <div className="md:col-span-7 results-panel bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col shadow-sm">
+          <h2 className="font-mono-label text-primary tracking-wider uppercase mb-8">Distribution</h2>
+          <div className="flex-grow flex flex-col justify-center gap-6 pb-sm">
+            {sortedChoices
+              .filter(choice => (counts[choice] || 0) > 0)
+              .map(choice => {
+                const count = counts[choice] || 0;
+                // Minimum 5% width so the bar is always visible
+                const widthPercent = `${Math.max((count / maxCount) * 100, 5)}%`;
+                const isWinner = count === maxCount;
+                
+                const barColorClass = isWinner ? 'result-winner-bg' : 'result-loser-bg';
+                const textColorClass = isWinner ? 'result-winner-text' : 'result-loser-text';
 
-              return (
-                <div key={choice} className="flex flex-col items-center justify-end flex-grow group h-full">
-                  <div className={`mb-xs font-mono-label text-xs font-bold transition-opacity ${count > 0 ? 'text-on-surface' : 'opacity-0'}`}>
-                    {count}
+                return (
+                  <div key={choice} className="flex items-center gap-4 w-full">
+                    {/* Choice Label */}
+                    <div className="w-12 flex-shrink-0 font-mono-label text-on-surface text-lg font-bold">
+                      [{choice}]
+                    </div>
+                    
+                    {/* Bar Track & Fill */}
+                    <div className="flex-grow bg-black rounded-md h-8 border border-outline-variant/30 overflow-hidden">
+                      <div
+                        className={`h-full ${barColorClass} transition-all duration-500 ease-out`}
+                        style={{ width: widthPercent }}
+                      />
+                    </div>
+                    
+                    {/* Vote Count */}
+                    <div className={`w-16 flex-shrink-0 font-mono-label ${textColorClass}`}>
+                      {count} vote{count !== 1 ? 's' : ''}
+                    </div>
                   </div>
-                  <div
-                    className="w-full bg-primary rounded-t-md transition-all duration-500 ease-out opacity-90 group-hover:opacity-100 shadow-sm"
-                    style={{ height: heightPercent }}
-                  />
-                  <div className={`mt-sm font-mono-label text-xs ${count > 0 ? 'font-bold text-on-surface' : 'text-on-surface-variant'}`}>
-                    {choice}
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
           </div>
         </div>
 
         {/* Participant Grid */}
-        <div className="md:col-span-5 bg-surface-container-low border border-outline-variant rounded-xl p-lg flex flex-col h-full shadow-sm">
-          <div className="flex justify-between items-center mb-md border-b border-outline-variant pb-xs">
-            <h2 className="font-headline-md text-headline-md text-on-surface">Participants</h2>
-            <span className="bg-primary-container text-on-primary-container px-sm py-1 rounded-full font-mono-label text-xs font-bold">
-              {users.length} TOTAL
-            </span>
-          </div>
-          <div className="flex flex-col gap-unit overflow-y-auto max-h-[600px] pr-xs">
+        <div className="md:col-span-5 results-panel bg-surface-container-low border border-outline-variant rounded-xl p-lg flex flex-col shadow-sm">
+          <h2 className="font-mono-label text-on-surface-variant tracking-wider uppercase mb-8">Individual Decisions</h2>
+          <div className="flex flex-col overflow-y-auto max-h-[600px]">
             {users.map(u => {
               const userVote = votes[u.id];
               if (userVote === undefined) return null; // Only show voted users
 
-              const isHighOutlier = highOutliers.has(userVote);
-              const isLowOutlier = lowOutliers.has(userVote);
+              const isMe = u.name === currentUserName;
+              const count = counts[userVote] || 0;
+              const isWinner = count === maxCount;
 
-              let rowClass = "flex items-center justify-between py-sm px-xs rounded-lg hover:bg-surface-container transition-colors border-b border-outline-variant/30";
-              let badgeClass = "bg-surface border border-outline-variant rounded-md w-10 h-10 flex items-center justify-center font-card-value text-lg text-on-surface";
-
-              if (isHighOutlier) {
-                rowClass = "flex items-center justify-between py-sm px-xs rounded-lg bg-error-container/20 border border-error shadow-sm";
-                badgeClass = "bg-surface border-2 border-error rounded-md w-10 h-10 flex items-center justify-center font-card-value text-lg text-error";
-              } else if (isLowOutlier) {
-                rowClass = "flex items-center justify-between py-sm px-xs rounded-lg bg-primary-container/10 border border-primary-container shadow-sm";
-                badgeClass = "bg-surface border-2 border-primary rounded-md w-10 h-10 flex items-center justify-center font-card-value text-lg text-primary";
-              }
+              const badgeColorClass = isWinner ? 'result-winner-bg' : 'result-loser-bg';
 
               return (
-                <div key={u.id} className={rowClass}>
-                  <div className="flex flex-col">
-                    <span className="font-body-base text-body-base text-on-surface">{u.name}</span>
-                    {isHighOutlier && <span className="text-xs text-error font-medium flex items-center gap-xs"><span className="material-symbols-outlined text-xs">trending_up</span> High Outlier</span>}
-                    {isLowOutlier && <span className="text-xs text-primary font-medium flex items-center gap-xs"><span className="material-symbols-outlined text-xs">trending_down</span> Low Outlier</span>}
+                <div key={u.id} className="flex items-center justify-between py-4 border-b border-outline-variant/30 last:border-b-0">
+                  <div className="font-mono-label text-on-surface text-lg">
+                    {isMe ? `You (${u.name})` : u.name}
                   </div>
-                  <div className={badgeClass}>{userVote}</div>
+                  <div className={`${badgeColorClass} rounded-md px-3 py-1 font-mono-label font-bold text-black text-sm whitespace-nowrap`}>
+                    {userVote} SP
+                  </div>
                 </div>
               );
             })}
@@ -171,23 +172,25 @@ const Results = ({ votes, scheme, numChoices, currentIssue, users, onNewIssue, o
       </div>
 
       {/* Action Bar */}
-      <div className="w-full flex flex-col sm:flex-row justify-center items-center gap-md pt-lg border-t border-outline-variant mt-md">
-        <button onClick={onRevote} className="w-full sm:w-auto px-xl py-3 rounded-full border-2 border-on-surface text-on-surface font-headline-md text-headline-md-mobile hover:bg-surface-container-highest transition-colors flex items-center justify-center gap-sm">
-          Re-vote
-        </button>
-
-        <div className="w-full sm:w-auto flex flex-col sm:flex-row gap-sm items-center">
-          <input
-            type="text"
-            value={newIssueInput}
-            onChange={(e) => setNewIssueInput(e.target.value)}
-            placeholder="Next issue title..."
-            className="w-full bg-surface border border-outline-variant rounded-full px-md py-3 font-headline-md text-headline-md-mobile text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-            onKeyDown={(e) => e.key === 'Enter' && handleNewIssue()}
-          />
-          <button onClick={handleNewIssue} className="w-full sm:w-auto px-xl py-3 rounded-full bg-on-surface text-surface font-headline-md text-headline-md-mobile hover:bg-on-surface-variant transition-colors flex items-center justify-center gap-sm whitespace-nowrap">
-            New Issue
+      <div className="w-full flex justify-center pt-8 z-10 px-margin">
+        <div className="issue-container w-full max-w-[800px] min-h-[96px] bg-surface-bright border border-outline-variant rounded-xl flex flex-col md:flex-row items-center justify-between p-6 shadow-sm gap-4">
+          <button onClick={onRevote} className="bg-surface text-on-surface border border-outline-variant px-6 py-3 rounded-lg font-headline-md text-headline-md-mobile hover:bg-surface-container transition-colors whitespace-nowrap">
+            Re-vote
           </button>
+          
+          <div className="flex-1 w-full flex gap-4 items-center">
+            <input
+              type="text"
+              value={newIssueInput}
+              onChange={(e) => setNewIssueInput(e.target.value)}
+              placeholder="Next issue title..."
+              className="flex-1 bg-surface border border-outline-variant rounded-lg px-4 py-3 font-headline-md text-headline-md-mobile text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary issue-input"
+              onKeyDown={(e) => e.key === 'Enter' && handleNewIssue()}
+            />
+            <button onClick={handleNewIssue} className="bg-primary text-on-primary px-8 py-3 rounded-lg font-headline-md text-headline-md-mobile hover:bg-primary-container hover:text-on-primary-container transition-colors whitespace-nowrap issue-action-btn">
+              New Issue
+            </button>
+          </div>
         </div>
       </div>
     </main>

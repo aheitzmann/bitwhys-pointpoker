@@ -1,19 +1,192 @@
-.theme-cards {
-  --bg-color: #f0fdf4;
-  --text-color: #064e3b;
-  --primary-color: #ef4444;
-  --primary-hover: #dc2626;
-  --card-bg: #ffffff;
-  --card-border: #cbd5e1;
-  --card-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --input-bg: #ffffff;
-  --input-border: #94a3b8;
-  --font-family: 'Georgia', serif;
-  --border-radius: 0.75rem;
+/* Casino/Playing Cards Theme */
+
+body.theme-cards {
+  --color-background: transparent;
+  --color-surface: transparent;
+  --color-surface-bright: transparent;
+  --color-surface-container-lowest: transparent;
+  --color-surface-container-low: transparent;
+  --color-surface-container: transparent;
+  --color-surface-container-high: #13663a;
+  --color-surface-container-highest: #167542;
+  --color-on-background: #d4af37;
+  --color-on-surface: #d4af37;
+  --color-on-surface-variant: #d4af37;
+  --color-primary: #a4001c; /* casino red */
+  --color-primary-container: #a4001c;
+  --color-on-primary-container: #d4af37; /* gold */
+  --color-on-primary: #d4af37;
+  --color-secondary: #0e4b2a;
+  --color-outline: #13663a;
+  --color-outline-variant: rgba(255, 255, 255, 0.1);
 }
 
-.theme-cards .voting-card {
-  border-width: 2px;
-  background-image: radial-gradient(circle at 10px 10px, #f8fafc 2px, transparent 0);
-  background-size: 20px 20px;
+body.theme-cards {
+  position: relative;
+  font-family: 'Playfair Display', 'Georgia', serif;
 }
+
+body.theme-cards::before {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-color: #062111;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='200'%3E%3Crect width='120' height='200' fill='%23062111'/%3E%3Cpolygon points='60,0 120,50 60,100 0,50' fill='%23072a15'/%3E%3Cpolygon points='60,100 120,150 60,200 0,150' fill='%2308321a'/%3E%3Cline x1='0' y1='0' x2='120' y2='100' stroke='%2309391e' stroke-width='2'/%3E%3Cline x1='0' y1='100' x2='120' y2='200' stroke='%2309391e' stroke-width='2'/%3E%3Cline x1='0' y1='200' x2='120' y2='300' stroke='%2309391e' stroke-width='2'/%3E%3Cline x1='0' y1='-100' x2='120' y2='0' stroke='%2309391e' stroke-width='2'/%3E%3Cline x1='0' y1='100' x2='120' y2='0' stroke='%230b4223' stroke-width='2'/%3E%3Cline x1='0' y1='200' x2='120' y2='100' stroke='%230b4223' stroke-width='2'/%3E%3Cline x1='0' y1='300' x2='120' y2='200' stroke='%230b4223' stroke-width='2'/%3E%3Cline x1='0' y1='0' x2='120' y2='-100' stroke='%230b4223' stroke-width='2'/%3E%3C/svg%3E");
+  background-size: 20px 75px;
+  transform: skewX(-28.0725deg);
+  z-index: -1;
+  pointer-events: none;
+}
+
+body.theme-cards .participant-card {
+  width: 140px !important;
+  height: 200px !important;
+  background-color: #fffbf5 !important;
+  border-radius: 12px;
+  color: #111111;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+  border: none !important;
+  font-family: 'Georgia', serif;
+  justify-content: space-between !important;
+  padding: 12px;
+}
+
+body.theme-cards .participant-card .font-headline-md {
+  font-size: 14px;
+  font-weight: bold;
+  color: #111111;
+  margin-bottom: 0;
+}
+
+body.theme-cards .participant-card.thinking .thinking-dot {
+  background-color: #6da278 !important; /* light green dots */
+}
+
+body.theme-cards .participant-pill {
+  display: none !important; /* Hide the standard pill, we'll render text directly */
+}
+
+body.theme-cards .status-pill-issue {
+  background-color: #a4001c !important;
+  color: #d4af37 !important;
+  padding: 4px 12px !important;
+  border-radius: 4px;
+  font-family: 'Arial', sans-serif;
+  font-size: 10px;
+}
+
+body.theme-cards .issue-action-btn {
+  background-color: #a4001c !important;
+  color: #d4af37 !important;
+  border: 2px solid #d4af37 !important;
+  border-radius: 20px !important;
+  padding: 8px 24px !important;
+}
+
+body.theme-cards .top-action-btn {
+  background-color: transparent !important;
+  border-color: #d4af37 !important;
+  color: #d4af37 !important;
+}
+
+body.theme-cards .issue-container {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.theme-cards .issue-container h1 {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #d4af37 !important;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Interactive Text Boxes */
+body.theme-cards input[type="text"],
+body.theme-cards input[type="number"],
+body.theme-cards input[type="password"],
+body.theme-cards input[type="email"] {
+  background-color: #ffffff !important;
+  color: #111111 !important;
+  border: 2px solid #13663a !important; /* using outline color */
+}
+
+body.theme-cards input[type="text"]::placeholder,
+body.theme-cards input[type="number"]::placeholder {
+  color: #666666 !important;
+}
+
+/* Fanned out deck */
+body.theme-cards .voting-deck-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-top: 20px;
+  padding-bottom: 20px;
+  position: relative;
+}
+
+body.theme-cards .text-on-surface-variant.tracking-wider {
+  color: #d4af37 !important;
+  font-family: 'Georgia', serif !important;
+  font-weight: bold !important;
+}
+
+body.theme-cards .vote-card {
+  background-color: #fffbf5 !important;
+  color: #111111 !important;
+  width: 100px !important;
+  height: 150px !important;
+  border-radius: 10px !important;
+  box-shadow: -2px 5px 15px rgba(0,0,0,0.3) !important;
+  margin-left: -40px !important; /* Overlap */
+  transform-origin: bottom center !important;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), margin 0.3s ease !important;
+  border: 1px solid #ddd !important;
+  font-family: 'Georgia', serif !important;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+body.theme-cards .vote-card:first-child {
+  margin-left: 0 !important;
+}
+
+body.theme-cards .vote-card:hover {
+  z-index: 50;
+}
+
+.theme-card-only {
+  display: none !important;
+}
+
+body.theme-cards .theme-card-only {
+  display: flex !important;
+}
+
+/* Results Panel Overrides for Casino Theme */
+body.theme-cards .results-panel {
+  background-color: #ffffff !important;
+  color: #111111;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  border: none !important;
+}
+
+body.theme-cards .results-panel .font-mono-label,
+body.theme-cards .results-panel h2,
+body.theme-cards .results-panel .text-on-surface,
+body.theme-cards .results-panel .text-on-surface-variant {
+  color: #111111 !important;
+}
+
+body.theme-cards .result-winner-bg { background-color: #16a34a !important; color: #ffffff !important; }
+body.theme-cards .result-loser-bg { background-color: #dc2626 !important; color: #ffffff !important; }
+body.theme-cards .result-winner-text { color: #16a34a !important; }
+body.theme-cards .result-loser-text { color: #dc2626 !important; }

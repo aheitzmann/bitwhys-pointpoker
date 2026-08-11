@@ -100,15 +100,16 @@ export default function SessionRoom() {
   if (isRevealed) {
     return (
       <div className="bg-background text-on-background min-h-screen flex flex-col pt-16">
-        <header className="bg-surface text-primary border-b border-outline-variant flex justify-between items-center w-full px-margin py-md h-16 fixed top-0 left-0 z-50">
-          <div className="text-headline-md font-headline-md font-extrabold text-primary">PointPoker</div>
-          <div className="flex gap-sm">
-            <button onClick={handleCopyLink} title="Copy Invite Link" className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface-variant">
-            </button>
-            <button onClick={handleExit} title="Exit Session" className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container transition-colors text-on-surface-variant">
-            </button>
-          </div>
-        </header>
+        <div className="fixed top-5 right-5 z-50 flex gap-4">
+          <button onClick={handleCopyLink} aria-label="Copy Invite Link" title="Copy Invite Link" className="flex items-center gap-2 px-4 py-1.5 rounded-lg border-2 border-outline-variant hover:bg-surface-container transition-colors top-action-btn bg-surface text-on-surface">
+            <span className="material-symbols-outlined text-sm">share</span>
+            <span className="font-headline-md-mobile text-sm">SHARE</span>
+          </button>
+          <button onClick={handleExit} aria-label="Exit Session" title="Exit Session" className="flex items-center gap-2 px-4 py-1.5 rounded-lg border-2 border-outline-variant hover:bg-surface-container transition-colors top-action-btn bg-surface text-on-surface">
+            <span className="material-symbols-outlined text-sm">logout</span>
+            <span className="font-headline-md-mobile text-sm">EXIT</span>
+          </button>
+        </div>
 
         <Results
           votes={votes}
@@ -116,6 +117,7 @@ export default function SessionRoom() {
           numChoices={numChoices}
           currentIssue={currentIssue}
           users={users}
+          currentUserName={name}
           onNewIssue={(issue) => {
             wsClient.send({ type: 'propose_issue', payload: { issue } });
           }}
@@ -134,63 +136,56 @@ export default function SessionRoom() {
   return (
     <div className="bg-background text-on-background min-h-screen flex flex-col">
       {/* TopAppBar */}
-      <header className="bg-surface flex justify-between items-center w-full px-margin py-md h-16 fixed top-0 left-0 z-50 border-b border-outline-variant">
-        <div className="flex items-center gap-sm">
-          <span className="text-headline-md font-headline-md font-extrabold text-primary">PointPoker</span>
-        </div>
-        <div className="flex items-center gap-md">
-          {currentIssue && (
-            <div className="flex items-center gap-xs bg-surface-container-high px-sm py-xs rounded-full border border-outline-variant">
-              <span className="w-2 h-2 rounded-full bg-error animate-pulse"></span>
-              <span className="font-mono-label text-mono-label text-error hidden sm:inline">Voting in Progress</span>
-            </div>
-          )}
-          <div className="flex gap-sm">
-            <button onClick={handleCopyLink} aria-label="Copy Invite Link" title="Copy Invite Link" className="text-on-surface-variant hover:bg-surface-container p-xs rounded-full transition-colors">
-              <span className="material-symbols-outlined">Share</span>
-            </button>
-            <button onClick={handleExit} aria-label="Exit Session" title="Exit Session" className="text-on-surface-variant hover:bg-surface-container p-xs rounded-full transition-colors">
-              <span className="material-symbols-outlined">Exit</span>
-            </button>
-          </div>
-        </div>
-      </header>
+      <div className="fixed top-5 right-5 z-50 flex gap-4">
+        <button onClick={handleCopyLink} aria-label="Copy Invite Link" title="Copy Invite Link" className="flex items-center gap-2 px-4 py-1.5 rounded-lg border-2 border-outline-variant hover:bg-surface-container transition-colors top-action-btn bg-surface text-on-surface">
+          <span className="material-symbols-outlined text-sm">share</span>
+          <span className="font-headline-md-mobile text-sm">SHARE</span>
+        </button>
+        <button onClick={handleExit} aria-label="Exit Session" title="Exit Session" className="flex items-center gap-2 px-4 py-1.5 rounded-lg border-2 border-outline-variant hover:bg-surface-container transition-colors top-action-btn bg-surface text-on-surface">
+          <span className="material-symbols-outlined text-sm">logout</span>
+          <span className="font-headline-md-mobile text-sm">EXIT</span>
+        </button>
+      </div>
 
       {/* Main Layout Container */}
-      <div className="flex flex-1 pt-16 h-[calc(100vh-64px)] overflow-hidden">
+      <div className="flex flex-1 pt-4 h-screen overflow-hidden">
 
         {/* Main Content Area ("The Stage") */}
         <main className="flex-1 flex flex-col overflow-y-auto relative bg-surface-container-lowest">
 
           {/* Voting Topic / Story Area */}
-          <div className="p-xl border-b border-outline-variant bg-surface-bright shadow-sm relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-md min-h-[120px]">
-            {currentIssue ? (
-              <>
-                <div className="max-w-3xl">
-                  <h1 className="font-display-lg text-display-lg text-on-surface mb-sm tracking-tight leading-tight">{currentIssue}</h1>
-                </div>
-                <div className="flex-shrink-0">
-                  <button onClick={handleReveal} className="bg-on-surface text-surface-bright font-headline-md text-headline-md-mobile py-sm px-xl rounded-full hover:opacity-90 transition-colors flex items-center gap-sm shadow-md">
-                    <span className="material-symbols-outlined">visibility</span>
-                    Reveal Votes
+          <div className="w-full flex justify-center pt-24 pb-8 z-10 px-margin">
+            <div className="issue-container w-full max-w-[800px] min-h-[96px] bg-surface-bright border border-outline-variant rounded-xl flex items-center justify-between p-6 shadow-sm">
+              {currentIssue ? (
+                <>
+                  <div className="max-w-xl flex flex-col gap-2 items-start">
+                    <div className="status-pill-issue font-mono-label text-xs uppercase tracking-wider">
+                      VOTING IN PROGRESS
+                    </div>
+                    <h1 className="font-display-lg text-display-lg text-on-surface tracking-tight leading-tight uppercase">{currentIssue}</h1>
+                  </div>
+                  <div className="flex-shrink-0">
+                    <button onClick={handleReveal} className="bg-on-surface text-surface-bright font-headline-md text-headline-md-mobile py-2 px-6 rounded-lg hover:opacity-90 transition-colors flex items-center gap-sm shadow-md issue-action-btn">
+                      Reveal Votes
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <div className="w-full flex gap-4 items-center">
+                  <input
+                    type="text"
+                    value={issueInput}
+                    onChange={(e) => setIssueInput(e.target.value)}
+                    placeholder="Enter an issue title..."
+                    className="flex-1 bg-surface border border-outline-variant rounded-lg px-4 py-3 font-headline-md text-headline-md-mobile text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary issue-input"
+                    onKeyDown={(e) => e.key === 'Enter' && handlePropose()}
+                  />
+                  <button onClick={handlePropose} className="bg-primary text-on-primary px-8 py-3 rounded-lg font-headline-md text-headline-md-mobile hover:bg-primary-container hover:text-on-primary-container transition-colors whitespace-nowrap issue-action-btn">
+                    Start Vote
                   </button>
                 </div>
-              </>
-            ) : (
-              <div className="w-full max-w-2xl mx-auto flex flex-col sm:flex-row gap-sm items-center">
-                <input
-                  type="text"
-                  value={issueInput}
-                  onChange={(e) => setIssueInput(e.target.value)}
-                  placeholder="Enter an issue title or Jira link to start voting..."
-                  className="flex-1 bg-surface border border-outline-variant rounded-full px-md py-3 font-headline-md text-headline-md-mobile text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-                  onKeyDown={(e) => e.key === 'Enter' && handlePropose()}
-                />
-                <button onClick={handlePropose} className="w-full sm:w-auto bg-primary text-on-primary px-xl py-3 rounded-full font-headline-md text-headline-md-mobile hover:bg-primary-container hover:text-on-primary-container transition-colors whitespace-nowrap">
-                  Start Vote
-                </button>
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
           {/* The Voting Table (Participants) */}
@@ -199,33 +194,51 @@ export default function SessionRoom() {
               {users.map((u: any) => {
                 const isMe = u.id === myUser?.id;
                 const hasVoted = votes[u.id] !== undefined;
-
+                
                 return (
-                  <div key={u.id} className="flex flex-col items-center gap-xs">
-                    <span className="font-mono-label text-xs mt-1 text-on-surface">{isMe ? 'You' : u.name}</span>
+                  <div key={u.id} className={`participant-card w-[180px] h-[140px] bg-surface border border-outline-variant rounded-xl flex flex-col items-center justify-center relative shadow-sm ${hasVoted ? 'voted' : (currentIssue ? 'thinking' : '')}`}>
+                    
+                    {/* Casino Theme: Top Indices */}
+                    <div className={`absolute top-3 left-3 right-3 justify-between items-start leading-none theme-card-only text-[#111111]`}>
+                      <span className="text-sm font-bold">?</span>
+                    </div>
 
-                    {/* Status Pill */}
-                    {hasVoted ? (
-                      <div className="bg-surface border border-outline-variant rounded-full px-sm py-[2px] flex items-center gap-1 shadow-sm">
-                        <span className="w-2 h-2 rounded-full bg-secondary-fixed-dim"></span>
-                        <span className="font-mono-label text-[10px] text-on-surface-variant">Voted</span>
+                    {/* Casino Theme: Center Dots */}
+                    <div className={`flex gap-1 my-auto theme-card-only`}>
+                      <span className="w-2 h-2 rounded-full thinking-dot bg-surface-variant"></span>
+                      <span className="w-2 h-2 rounded-full thinking-dot bg-surface-variant"></span>
+                      <span className="w-2 h-2 rounded-full thinking-dot bg-surface-variant"></span>
+                    </div>
+
+                    <div className="flex flex-col items-center">
+                      <div className="font-headline-md text-headline-md text-on-surface">
+                        {isMe ? 'You' : u.name}
                       </div>
-                    ) : (
-                      currentIssue ? (
-                        <div className="bg-surface border border-outline-variant rounded-full px-sm py-[2px] flex items-center gap-1 shadow-sm">
-                          <div className="flex gap-[2px]">
-                            <span className="w-1 h-1 rounded-full bg-outline thinking-dot"></span>
-                            <span className="w-1 h-1 rounded-full bg-outline thinking-dot"></span>
-                            <span className="w-1 h-1 rounded-full bg-outline thinking-dot"></span>
-                          </div>
-                          <span className="font-mono-label text-[10px] text-on-surface-variant">Thinking</span>
+                      
+                      {/* Casino Theme: Status Text */}
+                      <div className="theme-card-only font-mono-label text-[10px] mt-1" style={{ color: hasVoted ? '#6da278' : '#a4001c' }}>
+                        {hasVoted ? 'Voted' : (currentIssue ? 'Thinking' : 'Idle')}
+                      </div>
+                    </div>
+
+                    {/* Standard Theme: Status Pill */}
+                    <div className="absolute bottom-4 participant-pill">
+                      {hasVoted ? (
+                        <div className="voted bg-surface-container border border-outline-variant rounded-md px-3 py-1 flex items-center justify-center shadow-sm min-w-[62px] gap-2">
+                          <span className="font-mono-label text-[10px] uppercase whitespace-nowrap">● Voted</span>
                         </div>
                       ) : (
-                        <div className="bg-surface border border-outline-variant rounded-full px-sm py-[2px] flex items-center gap-1 shadow-sm">
-                          <span className="font-mono-label text-[10px] text-on-surface-variant">Idle</span>
-                        </div>
-                      )
-                    )}
+                        currentIssue ? (
+                          <div className="thinking bg-surface-container border border-outline-variant rounded-md px-3 py-1 flex items-center justify-center shadow-sm min-w-[62px] gap-2">
+                            <span className="font-mono-label text-[10px] uppercase whitespace-nowrap">● • • Thinking</span>
+                          </div>
+                        ) : (
+                          <div className="bg-surface-container border border-outline-variant rounded-md px-3 py-1 flex items-center justify-center shadow-sm min-w-[62px]">
+                            <span className="font-mono-label text-[10px] text-on-surface-variant uppercase">Idle</span>
+                          </div>
+                        )
+                      )}
+                    </div>
                   </div>
                 );
               })}
@@ -242,7 +255,7 @@ export default function SessionRoom() {
                 onSelectVote={handleVote}
                 disabled={isRevealed}
               />
-              <div className="text-center mt-sm font-mono-label text-[12px] text-on-surface-variant uppercase tracking-wider">Your Hand</div>
+              <div className="text-center mt-sm font-mono-label text-[12px] text-on-surface-variant uppercase tracking-wider">[ SELECT YOUR ESTIMATE ]</div>
             </div>
           )}
 

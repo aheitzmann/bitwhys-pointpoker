@@ -1,39 +1,139 @@
-.theme-retro {
-  --bg-color: #1a0b2e;
-  --text-color: #f17eb8;
-  --primary-color: #00f0ff;
-  --primary-hover: #00c3cf;
-  --card-bg: #2d1b4e;
-  --card-border: #f17eb8;
-  --card-shadow: 0 0 10px #f17eb8, 0 0 20px #00f0ff;
-  --input-bg: #2d1b4e;
-  --input-border: #00f0ff;
-  --font-family: 'Courier New', Courier, monospace;
-  --border-radius: 0;
+body.theme-retro {
+  --color-background: #000000;
+  --color-surface: #0a0a12;
+  --color-surface-bright: #000000;
+  --color-surface-container-lowest: #000000;
+  --color-surface-container-low: #0a0a12;
+  --color-surface-container: #12121f;
+  --color-surface-container-high: #1f1f35;
+  --color-surface-container-highest: #1f1f35;
+  --color-on-background: #ffffff;
+  --color-on-surface: #ffffff;
+  --color-on-surface-variant: #8e8ead;
+  --color-primary: #00f0ff;
+  --color-primary-container: rgba(0, 240, 255, 0.2);
+  --color-on-primary-container: #00f0ff;
+  --color-secondary: #ff007f;
+  --color-secondary-container: rgba(255, 0, 127, 0.2);
+  --color-on-secondary-container: #ff007f;
+  --color-outline: #1f1f35;
+  --color-outline-variant: #1f1f35;
 }
 
-.theme-retro button {
-  color: #1a0b2e;
-  box-shadow: 4px 4px 0 #f17eb8;
-  border: 1px solid #00f0ff;
+body.theme-retro,
+body.theme-retro *:not(.material-symbols-outlined) {
+  font-family: 'JetBrains Mono', monospace !important;
   text-transform: uppercase;
-  letter-spacing: 2px;
 }
 
-.theme-retro button:hover {
-  box-shadow: 2px 2px 0 #f17eb8;
-  transform: translate(2px, 2px);
+body.theme-retro .material-symbols-outlined {
+  font-family: 'Material Symbols Outlined' !important;
+  text-transform: none !important;
 }
 
-.theme-retro .voting-card {
-  border: 2px solid var(--card-border);
-  text-shadow: 0 0 5px var(--text-color);
+
+
+body.theme-retro .top-action-btn {
+  background: #000000;
+  border: 2px solid #ff007f;
+  box-shadow: none;
+  color: #ff007f;
+  border-radius: 7.5px;
+}
+body.theme-retro .top-action-btn:hover {
+  background: rgba(255, 0, 127, 0.1);
+  box-shadow: none;
+  transform: none;
 }
 
-.theme-retro .voting-card.selected {
-  background: var(--primary-color);
-  color: var(--bg-color);
-  box-shadow: 0 0 20px var(--primary-color);
-  border-color: var(--primary-color);
+body.theme-retro .issue-container,
+body.theme-retro .results-histogram {
+  background: #0a0a12;
+  border: 2px solid #00f0ff;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+body.theme-retro .issue-input {
+  background: #000000;
+  border: 1px solid #1f1f35;
+  color: #ffffff;
+}
+body.theme-retro .issue-input:focus {
+  border-color: #00f0ff;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+body.theme-retro .issue-action-btn {
+  background: #000000;
+  color: #ff007f;
+  border: 2px solid #ff007f;
+  box-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+}
+body.theme-retro .issue-action-btn:hover {
+  background: rgba(255, 0, 127, 0.1);
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.5);
+  transform: none;
+}
+
+body.theme-retro .participant-card {
+  background: #12121f;
+  border: 2px solid #00f0ff;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+body.theme-retro .participant-card.thinking {
+  border-color: #ffb800;
+  box-shadow: 0 0 15px rgba(255, 184, 0, 0.2);
+}
+
+body.theme-retro .participant-card.voted {
+  border-color: #39ff14;
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+}
+
+body.theme-retro .participant-pill {
+  background: #000000;
+  border: 1px solid #00f0ff;
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+body.theme-retro .participant-pill.thinking {
+  border-color: #ffb800;
+  color: #ffb800;
+}
+
+body.theme-retro .participant-pill.voted {
+  border-color: #39ff14;
+  color: #39ff14;
+}
+
+body.theme-retro .status-pill-issue {
+  background: #2a1f00;
+  border: 1px solid #ffb800;
+  color: #ffb800;
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
+body.theme-retro .vote-card {
+  border: 2px solid #00f0ff;
+  text-shadow: none;
+  background-color: #12121f;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+body.theme-retro .vote-card:hover {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+body.theme-retro .vote-card.selected {
+  background: #ff007f;
+  color: #000000;
+  box-shadow: 0 0 20px rgba(255, 0, 127, 0.6);
+  border-color: #ff007f;
   text-shadow: none;
 }

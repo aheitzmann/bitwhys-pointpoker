@@ -141,7 +141,7 @@ const CreateSession = () => {
                   className="sr-only theme-radio"
                 />
                 <div className="rounded-lg overflow-hidden cards-theme-preview h-24 flex items-center justify-center transition-transform hover:scale-[1.02]">
-                  <span className="font-headline-md-mobile text-headline-md-mobile text-[#151c27]">Cards</span>
+                  <span className="font-headline-md-mobile text-headline-md-mobile text-[#d4af37]">Cards</span>
                 </div>
               </label>
 
