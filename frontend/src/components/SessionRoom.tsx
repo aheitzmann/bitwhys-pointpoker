@@ -166,7 +166,7 @@ export default function SessionRoom() {
                   </div>
                   <div className="flex-shrink-0">
                     <button onClick={handleReveal} className="bg-on-surface text-surface-bright font-headline-md text-headline-md-mobile py-2 px-6 rounded-lg hover:opacity-90 transition-colors flex items-center gap-sm shadow-md issue-action-btn">
-                      Reveal Votes
+                      End Voting
                     </button>
                   </div>
                 </>
@@ -194,10 +194,10 @@ export default function SessionRoom() {
               {users.map((u: any) => {
                 const isMe = u.id === myUser?.id;
                 const hasVoted = votes[u.id] !== undefined;
-                
+
                 return (
                   <div key={u.id} className={`participant-card w-[180px] h-[140px] bg-surface border border-outline-variant rounded-xl flex flex-col items-center justify-center relative shadow-sm ${hasVoted ? 'voted' : (currentIssue ? 'thinking' : '')}`}>
-                    
+
                     {/* Casino Theme: Top Indices */}
                     <div className={`absolute top-3 left-3 right-3 justify-between items-start leading-none theme-card-only text-[#111111]`}>
                       <span className="text-sm font-bold">?</span>
@@ -212,9 +212,9 @@ export default function SessionRoom() {
 
                     <div className="flex flex-col items-center">
                       <div className="font-headline-md text-headline-md text-on-surface">
-                        {isMe ? 'You' : u.name}
+                        {isMe ? `${u.name} (You)` : u.name}
                       </div>
-                      
+
                       {/* Casino Theme: Status Text */}
                       <div className="theme-card-only font-mono-label text-[10px] mt-1" style={{ color: hasVoted ? '#6da278' : '#a4001c' }}>
                         {hasVoted ? 'Voted' : (currentIssue ? 'Thinking' : 'Idle')}

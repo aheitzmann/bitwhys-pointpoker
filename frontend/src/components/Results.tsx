@@ -161,7 +161,7 @@ const Results = ({ votes, scheme, numChoices, currentIssue, users, currentUserNa
                   <div className="font-mono-label text-on-surface text-lg">
                     {isMe ? `You (${u.name})` : u.name}
                   </div>
-                  <div className={`${badgeColorClass} rounded-md px-3 py-1 font-mono-label font-bold text-black text-sm whitespace-nowrap`}>
+                  <div className={`${badgeColorClass} rounded-md px-3 py-1 font-mono-label font-bold text-sm whitespace-nowrap`}>
                     {userVote} SP
                   </div>
                 </div>

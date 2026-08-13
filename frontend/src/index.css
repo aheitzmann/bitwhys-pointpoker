@@ -124,8 +124,8 @@
 }
 
 @layer utilities {
-  .result-winner-bg { background-color: var(--color-primary); }
-  .result-loser-bg { background-color: var(--color-secondary); }
+  .result-winner-bg { background-color: var(--color-primary); color: var(--color-on-primary); }
+  .result-loser-bg { background-color: var(--color-secondary); color: var(--color-on-secondary); }
   .result-winner-text { color: var(--color-primary); }
   .result-loser-text { color: var(--color-secondary); }
 
