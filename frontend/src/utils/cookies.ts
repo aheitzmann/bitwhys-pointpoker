@@ -11,3 +11,12 @@ export const setCookie = (name: string, value: string, days = 365) => {
   const expires = `expires=${date.toUTCString()}`;
   document.cookie = `${name}=${value};${expires};path=/;SameSite=Strict`;
 };
+
+export const getOrCreateUserId = (): string => {
+  let userId = getCookie('poker_user_id');
+  if (!userId) {
+    userId = crypto.randomUUID();
+    setCookie('poker_user_id', userId);
+  }
+  return userId;
+};

@@ -48,9 +48,10 @@ export class SessionManager {
     }
   }
 
-  private static joinSession(ws: WebSocket, payload: { sessionId: string; name: string }) {
+  private static joinSession(ws: WebSocket, payload: { sessionId: string; name: string; userId?: string }) {
     const { sessionId, name } = payload;
-    const userId = randomUUID();
+    // Use client-provided userId if present, otherwise generate one (backward compat)
+    const userId = payload.userId || randomUUID();
 
     // Init session if not exists
     if (!sessions.has(sessionId)) {
@@ -64,8 +65,30 @@ export class SessionManager {
     }
 
     const session = sessions.get(sessionId)!;
-    const user: User = { id: userId, name };
-    session.users.push(user);
+
+    // Check if this user already exists in the session (reconnection case)
+    const existingUser = session.users.find(u => u.id === userId);
+    if (existingUser) {
+      // Update name in case it changed
+      existingUser.name = name;
+
+      // Clean up any old socket mapping for this userId
+      for (const [oldWs, conn] of connections.entries()) {
+        if (conn.userId === userId && oldWs !== ws) {
+          connections.delete(oldWs);
+          const room = rooms.get(sessionId);
+          if (room) room.delete(oldWs);
+          // Close the old socket if still open (prevent ghost disconnect handler)
+          if (oldWs.readyState === WebSocket.OPEN || oldWs.readyState === WebSocket.CONNECTING) {
+            oldWs.removeAllListeners('close');
+            oldWs.close();
+          }
+        }
+      }
+    } else {
+      // Brand new user
+      session.users.push({ id: userId, name });
+    }
 
     // Save connection
     connections.set(ws, { sessionId, userId });

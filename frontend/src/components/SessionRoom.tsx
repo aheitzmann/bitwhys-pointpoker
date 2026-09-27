@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import { wsClient } from '../utils/websocket';
-import { getCookie } from '../utils/cookies';
+import { getCookie, getOrCreateUserId } from '../utils/cookies';
 import NamePrompt from './NamePrompt';
 import VotingCards from './VotingCards';
 import Results from './Results';
@@ -16,6 +16,7 @@ export default function SessionRoom() {
   const numChoices = parseInt(searchParams.get('choices') || '5');
 
   const [name, setName] = useState<string | null>(getCookie('poker_name'));
+  const [userId] = useState<string>(getOrCreateUserId());
   const [sessionState, setSessionState] = useState<any>(null);
 
   const [issueInput, setIssueInput] = useState('');
@@ -29,7 +30,7 @@ export default function SessionRoom() {
       };
 
       wsClient.connect();
-      wsClient.send({ type: 'join_session', payload: { sessionId, name } });
+      wsClient.send({ type: 'join_session', payload: { sessionId, name, userId } });
 
       const unsubscribe = wsClient.subscribe((message) => {
         if (message.type === 'state_update') {
@@ -49,7 +50,7 @@ export default function SessionRoom() {
         wsClient.disconnect();
       };
     }
-  }, [name, sessionId, navigate]);
+  }, [name, sessionId, userId]);
 
   if (!name) {
     return <NamePrompt onNameSet={setName} />;
@@ -67,7 +68,7 @@ export default function SessionRoom() {
   }
 
   const { users, currentIssue, votes, isRevealed } = sessionState;
-  const myUser = users.find((u: any) => u.name === name);
+  const myUser = users.find((u: any) => u.id === userId);
 
   const handlePropose = () => {
     if (issueInput.trim()) {

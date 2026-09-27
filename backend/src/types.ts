@@ -14,6 +14,7 @@ export interface ClientMessage {
 export interface JoinSessionPayload {
   sessionId: SessionId;
   name: string;
+  userId?: UserId;
 }
 
 export interface ProposeIssuePayload {
