@@ -66,10 +66,18 @@ class WebSocketClient {
       }
     };
 
-    this.ws.onclose = () => {
+    this.ws.onclose = (event) => {
       this.isConnecting = false;
       this.ws = null;
       if (this.pingInterval) clearInterval(this.pingInterval);
+      
+      if (event.code === 4000) {
+        console.log('Server closed connection due to inactivity.');
+        this.disconnect();
+        if (this.onInactivityTimeout) this.onInactivityTimeout();
+        return;
+      }
+
       console.log('WebSocket closed. Reconnecting in', this.reconnectInterval, 'ms');
       setTimeout(() => this.connect(), this.reconnectInterval);
       this.reconnectInterval = Math.min(this.reconnectInterval * 2, 5000);

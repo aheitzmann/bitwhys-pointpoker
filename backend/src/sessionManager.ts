@@ -23,7 +23,7 @@ setInterval(() => {
         for (const client of room) {
           if (client.readyState === WebSocket.OPEN || client.readyState === WebSocket.CONNECTING) {
             client.removeAllListeners('close');
-            client.close();
+            client.close(4000, "Inactivity timeout");
           }
           connections.delete(client);
         }
