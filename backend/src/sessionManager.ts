@@ -81,6 +81,9 @@ export class SessionManager {
       case 'reveal_votes':
         SessionManager.revealVotes(ws);
         break;
+      case 'leave_session':
+        SessionManager.leaveSession(ws);
+        break;
       default:
         console.warn('Unknown message type', message.type);
     }
@@ -177,18 +180,11 @@ export class SessionManager {
     SessionManager.broadcastSessionState(conn.sessionId);
   }
 
-  private static handleDisconnect(ws: WebSocket) {
+  private static leaveSession(ws: WebSocket) {
     const conn = connections.get(ws);
     if (!conn) return;
 
     const { sessionId, userId } = conn;
-
-    // Clean up connection tracking first
-    const room = rooms.get(sessionId);
-    if (room) {
-      room.delete(ws);
-    }
-    connections.delete(ws);
 
     const session = sessions.get(sessionId);
     
@@ -204,6 +200,25 @@ export class SessionManager {
         SessionManager.broadcastSessionState(sessionId);
       }
     }
+  }
+
+  private static handleDisconnect(ws: WebSocket) {
+    const conn = connections.get(ws);
+    if (!conn) return;
+
+    const { sessionId, userId } = conn;
+
+    // Clean up connection tracking first
+    const room = rooms.get(sessionId);
+    if (room) {
+      room.delete(ws);
+    }
+    connections.delete(ws);
+
+    // We NO LONGER remove the user from session.users or delete their votes here.
+    // This allows users to remain on the results screen and participate in the next vote
+    // even if they temporarily disconnect due to browser inactivity throttling or network drops.
+    // Real exits are handled by leaveSession, and stale sessions are handled by the 20m TTL.
   }
 
   private static broadcastSessionState(sessionId: string) {

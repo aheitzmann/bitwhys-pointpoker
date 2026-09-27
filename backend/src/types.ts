@@ -7,7 +7,7 @@ export interface User {
 }
 
 export interface ClientMessage {
-  type: 'join_session' | 'propose_issue' | 'submit_vote' | 'reveal_votes' | 'ping';
+  type: 'join_session' | 'propose_issue' | 'submit_vote' | 'reveal_votes' | 'ping' | 'leave_session';
   payload?: any;
 }
 

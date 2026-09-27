@@ -92,6 +92,7 @@ export default function SessionRoom() {
   };
 
   const handleExit = () => {
+    wsClient.send({ type: 'leave_session' });
     navigate('/');
   };
 
