@@ -186,7 +186,17 @@ body.theme-cards .results-panel .text-on-surface-variant {
   color: #111111 !important;
 }
 
-body.theme-cards .result-winner-bg { background-color: #16a34a !important; color: #ffffff !important; }
-body.theme-cards .result-loser-bg { background-color: #dc2626 !important; color: #ffffff !important; }
-body.theme-cards .result-winner-text { color: #16a34a !important; }
-body.theme-cards .result-loser-text { color: #dc2626 !important; }
+body.theme-cards .result-normal-bg { background-color: #111111 !important; color: #ffffff !important; }
+body.theme-cards .result-high-bg { background-color: #a4001c !important; color: #ffffff !important; }
+body.theme-cards .result-low-bg { background-color: #16a34a !important; color: #ffffff !important; }
+body.theme-cards .result-normal-text { color: #111111 !important; }
+body.theme-cards .result-high-text { color: #a4001c !important; }
+body.theme-cards .result-low-text { color: #16a34a !important; }
+body.theme-cards .result-track-bg { background-color: #e5e5e5 !important; }
+
+/* Override .font-mono-label text color for chips in results panel */
+body.theme-cards .results-panel .result-normal-bg,
+body.theme-cards .results-panel .result-high-bg,
+body.theme-cards .results-panel .result-low-bg {
+  color: #ffffff !important;
+}

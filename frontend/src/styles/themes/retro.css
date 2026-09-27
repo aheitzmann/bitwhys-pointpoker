@@ -137,3 +137,8 @@ body.theme-retro .vote-card.selected {
   border-color: #ff007f;
   text-shadow: none;
 }
+
+body.theme-retro .result-high-bg { background-color: #ff003c; color: #ffffff; box-shadow: 0 0 10px rgba(255, 0, 60, 0.4); }
+body.theme-retro .result-high-text { color: #ff003c; text-shadow: 0 0 5px rgba(255, 0, 60, 0.5); }
+body.theme-retro .result-low-bg { background-color: #39ff14; color: #000000; box-shadow: 0 0 10px rgba(57, 255, 20, 0.4); }
+body.theme-retro .result-low-text { color: #39ff14; text-shadow: 0 0 5px rgba(57, 255, 20, 0.5); }

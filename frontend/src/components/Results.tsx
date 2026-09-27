@@ -112,10 +112,18 @@ const Results = ({ votes, scheme, numChoices, currentIssue, users, currentUserNa
                 const count = counts[choice] || 0;
                 // Minimum 5% width so the bar is always visible
                 const widthPercent = `${Math.max((count / maxCount) * 100, 5)}%`;
-                const isWinner = count === maxCount;
+
                 
-                const barColorClass = isWinner ? 'result-winner-bg' : 'result-loser-bg';
-                const textColorClass = isWinner ? 'result-winner-text' : 'result-loser-text';
+                let barColorClass = 'result-normal-bg';
+                let textColorClass = 'result-normal-text';
+
+                if (highOutliers.has(choice)) {
+                  barColorClass = 'result-high-bg';
+                  textColorClass = 'result-high-text';
+                } else if (lowOutliers.has(choice)) {
+                  barColorClass = 'result-low-bg';
+                  textColorClass = 'result-low-text';
+                }
 
                 return (
                   <div key={choice} className="flex items-center gap-4 w-full">
@@ -125,7 +133,7 @@ const Results = ({ votes, scheme, numChoices, currentIssue, users, currentUserNa
                     </div>
                     
                     {/* Bar Track & Fill */}
-                    <div className="flex-grow bg-black rounded-md h-8 border border-outline-variant/30 overflow-hidden">
+                    <div className="flex-grow result-track-bg rounded-md h-8 border border-outline-variant/30 overflow-hidden">
                       <div
                         className={`h-full ${barColorClass} transition-all duration-500 ease-out`}
                         style={{ width: widthPercent }}
@@ -151,10 +159,15 @@ const Results = ({ votes, scheme, numChoices, currentIssue, users, currentUserNa
               if (userVote === undefined) return null; // Only show voted users
 
               const isMe = u.name === currentUserName;
-              const count = counts[userVote] || 0;
-              const isWinner = count === maxCount;
 
-              const badgeColorClass = isWinner ? 'result-winner-bg' : 'result-loser-bg';
+
+
+              let badgeColorClass = 'result-normal-bg';
+              if (highOutliers.has(userVote)) {
+                badgeColorClass = 'result-high-bg';
+              } else if (lowOutliers.has(userVote)) {
+                badgeColorClass = 'result-low-bg';
+              }
 
               return (
                 <div key={u.id} className="flex items-center justify-between py-4 border-b border-outline-variant/30 last:border-b-0">

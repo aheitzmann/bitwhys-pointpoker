@@ -99,15 +99,15 @@
     --color-surface-container: #0a0a0a;
     --color-surface-container-high: #1a1a1a;
     --color-surface-container-highest: #262626;
-    --color-on-background: #71fcb6;
-    --color-on-surface: #71fcb6;
-    --color-on-surface-variant: #4ade80;
-    --color-primary: #71fcb6;
-    --color-primary-container: #064e3b;
-    --color-on-primary-container: #71fcb6;
-    --color-secondary: #71fcb6;
-    --color-outline: #71fcb6;
-    --color-outline-variant: #71fcb6;
+    --color-on-background: #33ff00;
+    --color-on-surface: #33ff00;
+    --color-on-surface-variant: #33ff00;
+    --color-primary: #33ff00;
+    --color-primary-container: #003300;
+    --color-on-primary-container: #33ff00;
+    --color-secondary: #33ff00;
+    --color-outline: #33ff00;
+    --color-outline-variant: #33ff00;
   }
 
   /* If terminal theme is active, override fonts to monospace */
@@ -124,10 +124,13 @@
 }
 
 @layer utilities {
-  .result-winner-bg { background-color: var(--color-primary); color: var(--color-on-primary); }
-  .result-loser-bg { background-color: var(--color-secondary); color: var(--color-on-secondary); }
-  .result-winner-text { color: var(--color-primary); }
-  .result-loser-text { color: var(--color-secondary); }
+  .result-normal-bg { background-color: var(--color-primary); color: var(--color-on-primary); }
+  .result-normal-text { color: var(--color-primary); }
+  .result-high-bg { background-color: #ef4444; color: #ffffff; }
+  .result-high-text { color: #ef4444; }
+  .result-low-bg { background-color: #22c55e; color: #ffffff; }
+  .result-low-text { color: #22c55e; }
+  .result-track-bg { background-color: #000000; }
 
   .material-symbols-outlined {
     font-family: 'Material Symbols Outlined';
@@ -213,8 +216,8 @@
   }
   .terminal-theme-preview {
       background: #000000;
-      border: 2px solid #71fcb6;
-      color: #71fcb6;
+      border: 2px solid #33ff00;
+      color: #33ff00;
       font-family: 'JetBrains Mono', monospace;
   }
 }

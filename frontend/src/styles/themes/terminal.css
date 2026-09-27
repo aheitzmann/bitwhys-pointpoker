@@ -32,3 +32,27 @@
   color: #000;
   border-style: solid;
 }
+
+body.theme-terminal .result-normal-bg { background-color: var(--primary-color); color: #000; }
+body.theme-terminal .result-normal-text { color: var(--primary-color); }
+body.theme-terminal .result-high-bg { background-color: #ff3333; color: #000; }
+body.theme-terminal .result-high-text { color: #ff3333; }
+body.theme-terminal .result-low-bg { background-color: #ffff33; color: #000; }
+body.theme-terminal .result-low-text { color: #ffff33; }
+
+body.theme-terminal .participant-card.thinking,
+body.theme-terminal .participant-card.idle {
+  border-color: #ffff33;
+}
+
+body.theme-terminal .participant-pill .thinking,
+body.theme-terminal .participant-pill .idle,
+body.theme-terminal .participant-pill .thinking span,
+body.theme-terminal .participant-pill .idle span {
+  border-color: #ffff33;
+  color: #ffff33;
+}
+
+body.theme-terminal .thinking-dot {
+  background-color: #ffff33;
+}

@@ -198,7 +198,7 @@ export default function SessionRoom() {
                 const hasVoted = votes[u.id] !== undefined;
 
                 return (
-                  <div key={u.id} className={`participant-card w-[180px] h-[140px] bg-surface border border-outline-variant rounded-xl flex flex-col items-center justify-center relative shadow-sm ${hasVoted ? 'voted' : (currentIssue ? 'thinking' : '')}`}>
+                  <div key={u.id} className={`participant-card w-[180px] h-[140px] bg-surface border border-outline-variant rounded-xl flex flex-col items-center justify-center relative shadow-sm ${hasVoted ? 'voted' : (currentIssue ? 'thinking' : 'idle')}`}>
 
                     {/* Casino Theme: Top Indices */}
                     <div className={`absolute top-3 left-3 right-3 justify-between items-start leading-none theme-card-only text-[#111111]`}>
@@ -235,7 +235,7 @@ export default function SessionRoom() {
                             <span className="font-mono-label text-[10px] uppercase whitespace-nowrap">● • • Thinking</span>
                           </div>
                         ) : (
-                          <div className="bg-surface-container border border-outline-variant rounded-md px-3 py-1 flex items-center justify-center shadow-sm min-w-[62px]">
+                          <div className="idle bg-surface-container border border-outline-variant rounded-md px-3 py-1 flex items-center justify-center shadow-sm min-w-[62px]">
                             <span className="font-mono-label text-[10px] text-on-surface-variant uppercase">Idle</span>
                           </div>
                         )
