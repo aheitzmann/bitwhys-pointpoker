@@ -12,6 +12,17 @@ const rooms = new Map<SessionId, Set<WebSocket>>();
 
 export class SessionManager {
   static handleConnection(ws: WebSocket) {
+    // Send a protocol-level ping every 20 seconds
+    const pingTimer = setInterval(() => {
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.ping();
+      }
+    }, 20_000);
+
+    ws.on('pong', () => {
+      // Connection is alive
+    });
+
     ws.on('message', (message: string) => {
       try {
         const parsed: ClientMessage = JSON.parse(message);
@@ -22,6 +33,7 @@ export class SessionManager {
     });
 
     ws.on('close', () => {
+      clearInterval(pingTimer);
       SessionManager.handleDisconnect(ws);
     });
   }

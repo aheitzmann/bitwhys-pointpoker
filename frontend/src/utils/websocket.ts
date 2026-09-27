@@ -42,7 +42,7 @@ class WebSocketClient {
         if (this.ws?.readyState === WebSocket.OPEN) {
           this.ws.send(JSON.stringify({ type: 'ping' }));
         }
-      }, 30000);
+      }, 15000);
 
       if (this.currentSessionPayload && !this.messageQueue.some(m => m.type === 'join_session')) {
         this.ws?.send(JSON.stringify({ type: 'join_session', payload: this.currentSessionPayload }));
