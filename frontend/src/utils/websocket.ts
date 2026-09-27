@@ -11,7 +11,7 @@ class WebSocketClient {
   private pingInterval: ReturnType<typeof setInterval> | null = null;
   private inactivityTimer: ReturnType<typeof setTimeout> | null = null;
   private currentSessionPayload: any = null;
-  private readonly INACTIVITY_LIMIT = 30 * 60 * 1000; // 30 minutes
+  private readonly INACTIVITY_LIMIT = 20 * 60 * 1000; // 20 minutes
 
   constructor(url: string) {
     this.url = url;

@@ -9,6 +9,32 @@ const sessions = new Map<SessionId, SessionState>();
 const connections = new Map<WebSocket, { sessionId: SessionId; userId: UserId }>();
 // Room tracking: SessionId -> Set<WebSocket>
 const rooms = new Map<SessionId, Set<WebSocket>>();
+// Last activity tracking for TTL: SessionId -> timestamp
+const sessionLastActivity = new Map<SessionId, number>();
+
+// Periodic TTL sweep
+setInterval(() => {
+  const now = Date.now();
+  const TTL = 20 * 60 * 1000; // 20 minutes
+  for (const [sessionId, lastActive] of sessionLastActivity.entries()) {
+    if (now - lastActive > TTL) {
+      const room = rooms.get(sessionId);
+      if (room) {
+        for (const client of room) {
+          if (client.readyState === WebSocket.OPEN || client.readyState === WebSocket.CONNECTING) {
+            client.removeAllListeners('close');
+            client.close();
+          }
+          connections.delete(client);
+        }
+      }
+      sessions.delete(sessionId);
+      rooms.delete(sessionId);
+      sessionLastActivity.delete(sessionId);
+      console.log(`Cleaned up stale session: ${sessionId}`);
+    }
+  }
+}, 5 * 60 * 1000);
 
 export class SessionManager {
   static handleConnection(ws: WebSocket) {
@@ -156,6 +182,14 @@ export class SessionManager {
     if (!conn) return;
 
     const { sessionId, userId } = conn;
+
+    // Clean up connection tracking first
+    const room = rooms.get(sessionId);
+    if (room) {
+      room.delete(ws);
+    }
+    connections.delete(ws);
+
     const session = sessions.get(sessionId);
     
     if (session) {
@@ -165,19 +199,16 @@ export class SessionManager {
       if (session.users.length === 0) {
         sessions.delete(sessionId);
         rooms.delete(sessionId);
+        sessionLastActivity.delete(sessionId);
       } else {
         SessionManager.broadcastSessionState(sessionId);
       }
     }
-
-    const room = rooms.get(sessionId);
-    if (room) {
-      room.delete(ws);
-    }
-    connections.delete(ws);
   }
 
   private static broadcastSessionState(sessionId: string) {
+    sessionLastActivity.set(sessionId, Date.now());
+    
     const session = sessions.get(sessionId);
     const room = rooms.get(sessionId);
     if (!session || !room) return;
