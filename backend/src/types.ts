@@ -23,6 +23,7 @@ export interface ProposeIssuePayload {
 
 export interface SubmitVotePayload {
   vote: string;
+  issueId?: string | null;
 }
 
 export interface ServerMessage {
@@ -34,6 +35,7 @@ export interface SessionState {
   id: SessionId;
   users: User[];
   currentIssue: string | null;
+  currentIssueId: string | null;
   votes: Record<UserId, string>;
   isRevealed: boolean;
 }

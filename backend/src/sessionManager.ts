@@ -100,6 +100,7 @@ export class SessionManager {
         id: sessionId,
         users: [],
         currentIssue: null,
+        currentIssueId: null,
         votes: {},
         isRevealed: false,
       });
@@ -150,18 +151,24 @@ export class SessionManager {
     if (!session) return;
 
     session.currentIssue = payload.issue;
+    session.currentIssueId = randomUUID();
     session.votes = {}; // reset votes
     session.isRevealed = false; // hide votes
 
     SessionManager.broadcastSessionState(conn.sessionId);
   }
 
-  private static submitVote(ws: WebSocket, payload: { vote: string }) {
+  private static submitVote(ws: WebSocket, payload: { vote: string; issueId?: string | null }) {
     const conn = connections.get(ws);
     if (!conn) return;
 
     const session = sessions.get(conn.sessionId);
     if (!session || session.isRevealed) return; // cannot vote if revealed or no session
+    if (!session.currentIssue || !session.currentIssueId) return; // no active issue
+    // Drop votes that were cast against a previous issue (client clicked before
+    // receiving the state_update that started a new issue). Missing issueId is
+    // accepted for backward compatibility with older clients.
+    if (payload.issueId !== undefined && payload.issueId !== session.currentIssueId) return;
 
     session.votes[conn.userId] = payload.vote;
 

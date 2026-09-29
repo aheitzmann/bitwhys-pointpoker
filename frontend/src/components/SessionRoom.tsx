@@ -20,7 +20,14 @@ export default function SessionRoom() {
   const [sessionState, setSessionState] = useState<any>(null);
 
   const [issueInput, setIssueInput] = useState('');
-  const [localVote, setLocalVote] = useState<string | null>(null);
+  const [localVote, setLocalVote] = useState<{ vote: string; issueKey: string | null } | null>(null);
+
+  // Optimistic vote is tagged with the voting round it was cast in, so a
+  // state_update that starts a new round naturally stops displaying it
+  // without any setState-in-effect reset. Uses the server-issued issue id
+  // so re-voting on the same issue text still clears; falls back to the
+  // issue text for servers that predate currentIssueId.
+  const currentIssueKey = sessionState?.currentIssueId ?? sessionState?.currentIssue ?? null;
 
   useEffect(() => {
     if (name && sessionId) {
@@ -34,13 +41,7 @@ export default function SessionRoom() {
 
       const unsubscribe = wsClient.subscribe((message) => {
         if (message.type === 'state_update') {
-          setSessionState((prev: any) => {
-            // If a new issue started, reset local vote
-            if (prev && message.payload.currentIssue !== prev.currentIssue) {
-              setLocalVote(null);
-            }
-            return message.payload;
-          });
+          setSessionState(message.payload);
         }
       });
 
@@ -78,9 +79,12 @@ export default function SessionRoom() {
   };
 
   const handleVote = (vote: string) => {
-    setLocalVote(vote);
-    wsClient.send({ type: 'submit_vote', payload: { vote } });
+    if (!currentIssue || isRevealed) return;
+    setLocalVote({ vote, issueKey: currentIssueKey });
+    wsClient.send({ type: 'submit_vote', payload: { vote, issueId: sessionState.currentIssueId ?? undefined } });
   };
+
+  const selectedVote = localVote && localVote.issueKey === currentIssueKey ? localVote.vote : null;
 
   const handleReveal = () => {
     wsClient.send({ type: 'reveal_votes' });
@@ -253,7 +257,7 @@ export default function SessionRoom() {
               <VotingCards
                 scheme={scheme}
                 numChoices={numChoices}
-                selectedVote={localVote}
+                selectedVote={selectedVote}
                 onSelectVote={handleVote}
                 disabled={isRevealed}
               />
